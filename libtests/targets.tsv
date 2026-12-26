@@ -1,0 +1,7 @@
+go-humanize	https://github.com/dustin/go-humanize	40736da3e8ed16369b5e6f109548f243d43a7e34	v1.1.0
+uuid	https://github.com/google/uuid	0f11ee6918f41a04c201eceeadf612a377bc7fbc	v1.6.0
+mod	https://github.com/golang/mod	5097a7c7d4e56671daf2fc200ed9faac2986c2b5	v0.44.0
+jsonschema	https://github.com/santhosh-tekuri/jsonschema	b0fc661f4939578bc429f408c18202573dbafcc4	v6.0.3
+semver	https://github.com/Masterminds/semver	8b89c86cb53c57cfd5d07c13de12bc4d78954e99	v3.5.0
+pflag	https://github.com/spf13/pflag	f8a990678a6d44385313e9b19e40737f889f9b14	v1.1.0
+toml	https://github.com/BurntSushi/toml	52534926c55b4cd85b05aee90569dd0668b8cf30	v1.6.0
