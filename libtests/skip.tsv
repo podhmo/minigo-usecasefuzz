@@ -1,0 +1,8 @@
+# target	test	reason
+mod	TestCertificateTransparency	reads an external server
+mod	TestVCS	clones repositories over the network
+mod	TestCreateSizeLimits	compresses 500 MB; crypto and compression run interpreted
+mod	TestUnzipSizeLimits	same as TestCreateSizeLimits
+mod	TestTileHashReader	millions of hashes; takes minutes interpreted
+mod	TestTree	about a minute of hashing interpreted
+uuid	TestVersion6	flaky by itself: it fails when the clock crosses a boundary between two calls, also under go test

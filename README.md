@@ -22,6 +22,8 @@ manipulation or systems code.
 - `realworld/` — a separate harness: sync-tool scripts against pinned
   real-world codebases (grafana, …) with wall times (see
   `realworld/README.md`)
+- `libtests/` — a separate harness: the test suites of pinned public
+  libraries under `go test` vs `minigo test` (see `libtests/README.md`)
 - `run.sh [case ...]` — builds `./out/minigo` from `$MINIGO_DIR` (default
   `~/repos/minigo`) and prints a verdict per case
 - `out/` — captured `.want` (go) and `.got` (minigo) outputs
