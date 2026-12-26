@@ -87,7 +87,7 @@ func runCommand(ctx context.Context, args []string, stdout io.Writer) error {
 	res.Targets = make([]TargetResult, len(targets))
 	for i, t := range targets {
 		res.Targets[i] = TargetResult{Name: t.name, URL: t.url, Version: t.version}
-		dir := filepath.Join(*srcDir, t.name)
+		dir := filepath.Join(*srcDir, t.name+"@"+t.commit)
 		if err := fetch(ctx, t, dir); err != nil {
 			return fmt.Errorf("%s: %w", t.name, err)
 		}
@@ -189,6 +189,8 @@ func readTSV(path string, columns int) ([][]string, error) {
 }
 
 // fetch checks the pinned commit out into dir, unless it is there already.
+// The directory is named after the commit, so a new pin never has to replace
+// what is there.
 func fetch(ctx context.Context, t target, dir string) error {
 	if _, err := os.Stat(filepath.Join(dir, ".git")); err == nil {
 		if head, err := output(ctx, dir, "git", "rev-parse", "HEAD"); err == nil && strings.TrimSpace(string(head)) == t.commit {
@@ -196,9 +198,6 @@ func fetch(ctx context.Context, t target, dir string) error {
 		}
 	}
 	fmt.Fprintf(os.Stderr, "fetching %s %s\n", t.name, t.version)
-	if err := os.RemoveAll(dir); err != nil {
-		return err
-	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}

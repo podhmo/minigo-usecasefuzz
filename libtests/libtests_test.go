@@ -67,6 +67,8 @@ func TestComparePackage(t *testing.T) {
 		"TestSub": "pass", "TestSub/a": "pass", "TestSub/b": "pass",
 		"TestCut": "pass", "TestCut/a": "pass", "TestCut/b": "pass",
 		"TestRenamed": "pass", "TestRenamed/a": "pass",
+		"TestSlash": "pass", "TestSlash/ok": "pass", "TestSlash/a/b": "pass",
+		"TestBoth": "pass", "TestBoth/a": "pass",
 		"TestLate": "pass",
 		"ExampleX": "pass", "FuzzX": "pass", "FuzzX/seed#0": "pass",
 	}
@@ -75,9 +77,11 @@ func TestComparePackage(t *testing.T) {
 		"TestSub": {verdict: "fail"}, "TestSub/a": {verdict: "pass"}, "TestSub/b": {verdict: "fail", cause: "b"},
 		"TestCut": {verdict: "trap", cause: "cut"}, "TestCut/a": {verdict: "pass"},
 		"TestRenamed": {verdict: "pass"}, "TestRenamed/_": {verdict: "pass"},
+		"TestSlash": {verdict: "pass"}, "TestSlash/ok": {verdict: "pass"},
+		"TestBoth": {verdict: "trap", cause: "later"}, "TestBoth/a": {verdict: "fail", cause: "a"},
 	}}
 	counts, diffs := comparePackage("t", "p", want, got)
-	if w := (Counts{Match: 2, Fail: 1, Stopped: 3, Unsupported: 2}); counts != w {
+	if w := (Counts{Match: 2, Fail: 1, Stopped: 5, Unsupported: 2}); counts != w {
 		t.Errorf("counts = %+v, want %+v", counts, w)
 	}
 	sortDifferences(diffs)
@@ -86,9 +90,12 @@ func TestComparePackage(t *testing.T) {
 		lines = append(lines, strings.Join([]string{d.Test, d.Verdict, d.Cause}, " "))
 	}
 	w := []string{
+		"TestBoth trap later",
+		"TestBoth/a fail a",
 		"TestCut trap cut",
 		"TestLate missing test timed out after 1m0s",
 		"TestRenamed/a missing test timed out after 1m0s",
+		"TestSlash/a/b missing test timed out after 1m0s",
 		"TestSub/b fail b",
 	}
 	if !reflect.DeepEqual(lines, w) {

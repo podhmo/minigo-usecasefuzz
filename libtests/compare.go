@@ -33,7 +33,8 @@ type Difference struct {
 }
 
 // comparePackage lists the differences of one package. Of a failing test
-// and its subtests only the innermost are listed.
+// and its subtests only the innermost are listed, unless the outer one also
+// stopped by itself.
 func comparePackage(target, pkg string, want oracle, got packageRun) (Counts, []Difference) {
 	differs := func(name string) bool {
 		o := got.tests[name]
@@ -57,12 +58,15 @@ func comparePackage(target, pkg string, want oracle, got packageRun) (Counts, []
 		return cmp.Or(cmp.Compare(strings.Count(b, "/"), strings.Count(a, "/")), cmp.Compare(a, b))
 	})
 	for _, name := range names {
-		if !differs(name) || explained[name] {
+		if !differs(name) {
 			continue
 		}
 		o := got.tests[name]
+		if explained[name] && o != nil && o.verdict == "fail" {
+			continue // any other verdict is the test's own, not its subtest's
+		}
 		if o == nil {
-			if parent, _, ok := cutLast(name); ok && differs(parent) {
+			if parent := parentTest(want, name); parent != "" && differs(parent) {
 				continue // the parent stopped before it
 			}
 			o = &outcome{verdict: "missing", cause: got.note}
@@ -98,6 +102,17 @@ func comparePackage(target, pkg string, want oracle, got packageRun) (Counts, []
 
 func supported(name string) bool {
 	return strings.HasPrefix(name, "Test")
+}
+
+// parentTest is the test that ran name, "" for a top-level test. A subtest's
+// own name can hold slashes, so not every prefix is a test.
+func parentTest(want oracle, name string) string {
+	for p, _, ok := cutLast(name); ok; p, _, ok = cutLast(p) {
+		if _, isTest := want[p]; isTest {
+			return p
+		}
+	}
+	return ""
 }
 
 func cutLast(name string) (parent, last string, ok bool) {
