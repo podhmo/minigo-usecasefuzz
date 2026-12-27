@@ -20,3 +20,7 @@ goldmark	TestManyCommentPerformance	same as TestDeepNestedLabelPerformance: a ti
 goldmark	TestDeepNestedListPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
 goldmark	TestDeepNestedListWithBlankLinesPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
 goldmark	TestDeepNestedTabIndentedListPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
+gjson	TestRandomData	2000000 random inputs; more than a minute interpreted
+gjson	TestRandomValidStrings	100000 random inputs; more than a minute interpreted
+gjson	TestRandomMany	50000 random inputs; more than a minute interpreted
+gjson	TestMatchComplexity	a time limit on a large input
