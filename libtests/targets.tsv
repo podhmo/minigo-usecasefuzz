@@ -5,3 +5,17 @@ jsonschema	https://github.com/santhosh-tekuri/jsonschema	b0fc661f4939578bc429f40
 semver	https://github.com/Masterminds/semver	8b89c86cb53c57cfd5d07c13de12bc4d78954e99	v3.5.0
 pflag	https://github.com/spf13/pflag	f8a990678a6d44385313e9b19e40737f889f9b14	v1.1.0
 toml	https://github.com/BurntSushi/toml	52534926c55b4cd85b05aee90569dd0668b8cf30	v1.6.0
+goquery	https://github.com/PuerkitoBio/goquery	885c8001ed65f9082a58742073bd5dc083368808	v1.14.0
+go-version	https://github.com/hashicorp/go-version	b80b1e68c4854757b38663ec02bada2d839b6f56	v1.9.0
+cobra	https://github.com/spf13/cobra	88b30ab89da2d0d0abb153818746c5a2d30eccec	v1.10.2
+httprouter	https://github.com/julienschmidt/httprouter	4eec211fa4e8df74ed978dc5681612131854144f	v1.3.0
+mux	https://github.com/gorilla/mux	b4617d0b9670ad14039b2739167fd35a60f557c5	v1.8.1
+cast	https://github.com/spf13/cast	cf50f91a5363030896c001046adcbb3808ed36e8	v1.11.0
+go-yaml	https://github.com/goccy/go-yaml	92bc79cb5f685e999ad131473168fc45215d12d9	v1.19.2
+kong	https://github.com/alecthomas/kong	af6c65142cbcd8c86b11713721d6581bb9df4e07	v1.17.0
+mapstructure	https://github.com/go-viper/mapstructure	40853e7559e87c74d5ec73e4e91cbe39de1f0a73	v2.6.0
+goldmark	https://github.com/yuin/goldmark	09f88251796eeab14fcea0bc64b3bc3e1a3da4c3	v1.8.8
+go-cmp	https://github.com/google/go-cmp	9b12f366a942ebc7254abc7f32ca05068b455fb7	v0.7.0
+chi	https://github.com/go-chi/chi	3a33ba578e0dd93444e0ff386cc26e665d92e31e	v5.5.0
+gjson	https://github.com/tidwall/gjson	c57a78f6a156fa5cb9b7bd212e15c62105e0e9e6	v1.22.2
+logrus	https://github.com/sirupsen/logrus	6d6a132bc03324d4ceb78e1b927f995d014cda20	v1.10.2

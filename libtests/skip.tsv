@@ -6,3 +6,21 @@ mod	TestUnzipSizeLimits	same as TestCreateSizeLimits
 mod	TestTileHashReader	millions of hashes; takes minutes interpreted
 mod	TestTree	about a minute of hashing interpreted
 uuid	TestVersion6	flaky by itself: it fails when the clock crosses a boundary between two calls, also under go test
+chi	TestMuxContextIsThreadSafe	10000 requests from 100 goroutines; more than a minute interpreted
+goldmark	TestDeepNestedLabelPerformance	parses 50000 nested labels; takes minutes interpreted
+cobra	TestFailGenBashCompletionFile	needs a file it cannot write, so it fails as root under go test too
+cobra	TestFailGenFishCompletionFile	same as TestFailGenBashCompletionFile
+cobra	TestFailGenPowerShellCompletionFile	same as TestFailGenBashCompletionFile
+cobra	TestFailGenZshCompletionFile	same as TestFailGenBashCompletionFile
+go-yaml	TestUnmarshalMapSliceParallel	about half a minute interpreted
+goldmark	TestManyProcessingInstructionPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
+goldmark	TestManyCDATAPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
+goldmark	TestManyDeclPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
+goldmark	TestManyCommentPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
+goldmark	TestDeepNestedListPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
+goldmark	TestDeepNestedListWithBlankLinesPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
+goldmark	TestDeepNestedTabIndentedListPerformance	same as TestDeepNestedLabelPerformance: a time limit on a large input
+gjson	TestRandomData	2000000 random inputs; more than a minute interpreted
+gjson	TestRandomValidStrings	100000 random inputs; more than a minute interpreted
+gjson	TestRandomMany	50000 random inputs; more than a minute interpreted
+gjson	TestMatchComplexity	a time limit on a large input
