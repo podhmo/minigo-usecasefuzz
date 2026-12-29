@@ -22,7 +22,8 @@ import (
 
 // Results is one run over all targets.
 type Results struct {
-	Minigo      string         `json:"minigo"` // commit under test, as given with -commit
+	Minigo      string         `json:"minigo"`   // commit under test, as given with -commit
+	Complete    bool           `json:"complete"` // ran the nightly set, not targets picked by name
 	GoVersion   string         `json:"go_version"`
 	Targets     []TargetResult `json:"targets"`
 	Differences []Difference   `json:"differences"`
@@ -38,6 +39,7 @@ type TargetResult struct {
 // target is a row of targets.tsv.
 type target struct {
 	name, url, commit, version string
+	nightly                    bool
 	skip                       []string // names from skip.tsv
 }
 
@@ -48,6 +50,7 @@ func runCommand(ctx context.Context, args []string, stdout io.Writer) error {
 	srcDir := fs.String("src-dir", ".src", "where the targets are checked out")
 	logDir := fs.String("log-dir", "out/logs", "where the raw output of minigo test goes")
 	timeout := fs.Duration("timeout", 3*time.Minute, "limit for one package under minigo")
+	all := fs.Bool("all", false, "run the targets outside the nightly set too")
 	jobs := fs.Int("jobs", runtime.NumCPU(), "packages tested at once under minigo")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -65,7 +68,10 @@ func runCommand(ctx context.Context, args []string, stdout io.Writer) error {
 		}
 		*p = abs
 	}
-	targets, err := readTargets("targets.tsv", "skip.tsv", fs.Args())
+	if *all && fs.NArg() > 0 {
+		return errors.New("-all takes no target names")
+	}
+	targets, err := readTargets("targets.tsv", "skip.tsv", fs.Args(), *all)
 	if err != nil {
 		return err
 	}
@@ -77,7 +83,7 @@ func runCommand(ctx context.Context, args []string, stdout io.Writer) error {
 	if err != nil {
 		return err
 	}
-	res := Results{Minigo: *commit, GoVersion: strings.TrimSpace(string(goVersion)), Differences: []Difference{}}
+	res := Results{Minigo: *commit, Complete: fs.NArg() == 0, GoVersion: strings.TrimSpace(string(goVersion)), Differences: []Difference{}}
 	var (
 		wg   sync.WaitGroup
 		mu   sync.Mutex
@@ -134,17 +140,24 @@ func runCommand(ctx context.Context, args []string, stdout io.Writer) error {
 	return enc.Encode(res)
 }
 
-// readTargets reads the targets, all of them or the ones in only.
-func readTargets(targetsFile, skipFile string, only []string) ([]target, error) {
-	rows, err := readTSV(targetsFile, 4)
+// readTargets reads the targets: the ones in only, whatever their set, or the
+// nightly set, or every one with all.
+func readTargets(targetsFile, skipFile string, only []string, all bool) ([]target, error) {
+	rows, err := readTSV(targetsFile, 5)
 	if err != nil {
 		return nil, err
 	}
 	var targets []target
 	index := map[string]int{}
 	for _, r := range rows {
+		if _, ok := index[r[0]]; ok {
+			return nil, fmt.Errorf("%s: target %q is listed twice", targetsFile, r[0])
+		}
+		if r[4] != "nightly" && r[4] != "manual" {
+			return nil, fmt.Errorf("%s: %s is in set %q, want nightly or manual", targetsFile, r[0], r[4])
+		}
 		index[r[0]] = len(targets)
-		targets = append(targets, target{name: r[0], url: r[1], commit: r[2], version: r[3]})
+		targets = append(targets, target{name: r[0], url: r[1], commit: r[2], version: r[3], nightly: r[4] == "nightly"})
 	}
 	skips, err := readTSV(skipFile, 3)
 	if err != nil {
@@ -158,6 +171,9 @@ func readTargets(targetsFile, skipFile string, only []string) ([]target, error) 
 		targets[i].skip = append(targets[i].skip, r[1])
 	}
 	if len(only) == 0 {
+		if !all {
+			targets = slices.DeleteFunc(targets, func(t target) bool { return !t.nightly })
+		}
 		return targets, nil
 	}
 	var picked []target

@@ -1,81 +1,81 @@
-go-humanize	https://github.com/dustin/go-humanize	40736da3e8ed16369b5e6f109548f243d43a7e34	v1.1.0
-uuid	https://github.com/google/uuid	0f11ee6918f41a04c201eceeadf612a377bc7fbc	v1.6.0
-mod	https://github.com/golang/mod	5097a7c7d4e56671daf2fc200ed9faac2986c2b5	v0.44.0
-jsonschema	https://github.com/santhosh-tekuri/jsonschema	b0fc661f4939578bc429f408c18202573dbafcc4	v6.0.3
-semver	https://github.com/Masterminds/semver	8b89c86cb53c57cfd5d07c13de12bc4d78954e99	v3.5.0
-pflag	https://github.com/spf13/pflag	f8a990678a6d44385313e9b19e40737f889f9b14	v1.1.0
-toml	https://github.com/BurntSushi/toml	52534926c55b4cd85b05aee90569dd0668b8cf30	v1.6.0
-goquery	https://github.com/PuerkitoBio/goquery	885c8001ed65f9082a58742073bd5dc083368808	v1.14.0
-go-version	https://github.com/hashicorp/go-version	b80b1e68c4854757b38663ec02bada2d839b6f56	v1.9.0
-cobra	https://github.com/spf13/cobra	88b30ab89da2d0d0abb153818746c5a2d30eccec	v1.10.2
-httprouter	https://github.com/julienschmidt/httprouter	4eec211fa4e8df74ed978dc5681612131854144f	v1.3.0
-mux	https://github.com/gorilla/mux	b4617d0b9670ad14039b2739167fd35a60f557c5	v1.8.1
-cast	https://github.com/spf13/cast	cf50f91a5363030896c001046adcbb3808ed36e8	v1.11.0
-go-yaml	https://github.com/goccy/go-yaml	92bc79cb5f685e999ad131473168fc45215d12d9	v1.19.2
-kong	https://github.com/alecthomas/kong	af6c65142cbcd8c86b11713721d6581bb9df4e07	v1.17.0
-mapstructure	https://github.com/go-viper/mapstructure	40853e7559e87c74d5ec73e4e91cbe39de1f0a73	v2.6.0
-goldmark	https://github.com/yuin/goldmark	09f88251796eeab14fcea0bc64b3bc3e1a3da4c3	v1.8.8
-go-cmp	https://github.com/google/go-cmp	9b12f366a942ebc7254abc7f32ca05068b455fb7	v0.7.0
-chi	https://github.com/go-chi/chi	3a33ba578e0dd93444e0ff386cc26e665d92e31e	v5.5.0
-gjson	https://github.com/tidwall/gjson	c57a78f6a156fa5cb9b7bd212e15c62105e0e9e6	v1.22.2
-logrus	https://github.com/sirupsen/logrus	6d6a132bc03324d4ceb78e1b927f995d014cda20	v1.10.2
-copier	https://github.com/jinzhu/copier	70b1d4e41a98ca3ef7f468ade5c515e4193405df	v0.4.0
-doublestar	https://github.com/bmatcuk/doublestar	d232f67a80875e09bac3030b5f04b58931bdb07a	v4.10.9
-gin	https://github.com/gin-gonic/gin	04a1c26cc50a5d0c8528f44340e3425257c89d76	v1.13.0
-gods	https://github.com/emirpasic/gods	14f714261f50e6d3e4af1cd29e4ae11ffdedab94	v2.0.0-alpha
-ini	https://github.com/go-ini/ini	f21f193d061f733ad41f0ab33a12fd4232713be5	v1.68.0
-lo	https://github.com/samber/lo	9996d8ff5bfce14fb6e906ba3dc710b0ee58a415	9996d8ff
-mimetype	https://github.com/gabriel-vasile/mimetype	dd3170d7f3f13fbcacfd158032da9f09a0b7c200	v1.4.17
-runewidth	https://github.com/mattn/go-runewidth	f51366b5a72e5e693a15f14f33c60c53222afb64	v0.0.34
-sync	https://github.com/golang/sync	1f920df1e8fcf601d1aaf0f2ea500e1d2ccce105	v0.25.0
-viper	https://github.com/spf13/viper	394040caccbdf5821fa6839386a35f0fb1b1ee9e	v1.21.0
-bitset	https://github.com/bits-and-blooms/bitset	68a95e3e83e3786146d85f971a136e72647803d1	v1.30.3
-bluemonday	https://github.com/microcosm-cc/bluemonday	10b8ac69db438c65c6d5469bb3c345aaa81f18d9	v1.0.27
-cors	https://github.com/rs/cors	a814d7990a5449fcc211a536119d271469cc4157	v1.11.1
-go-cache	https://github.com/patrickmn/go-cache	a3647f8e31d79543b2d0f0ae2fe5c379d72cedc0	v2.1.0
-hcl	https://github.com/hashicorp/hcl	94e232b58b12531a80299e3aa7566f345e17c21b	v2.26.0
-regexp2	https://github.com/dlclark/regexp2	e1f0470f4ef73f152475a364e35ea59ae466a7cb	v2.18.0
-tablewriter	https://github.com/olekukonko/tablewriter	5f0c87a871a3084b2632f3a7775e45a75ea0422d	v1.1.5
-testify	https://github.com/stretchr/testify	959dbdacf1533e155162811ea90c90117a420463	v1.12.1
-uniseg	https://github.com/rivo/uniseg	03509a98a092b522b2ff0de13e53513d18b3b837	v0.4.7
-zap	https://github.com/uber-go/zap	5b81b37b81b8e2ed447a6f57991e372ee4fa5c8f	v1.28.0
-json-iterator	https://github.com/json-iterator/go	024077e996b048517130b21ea6bf12aa23055d3d	v1.1.12
-btree	https://github.com/google/btree	aeba20f7a1e1315badec4eca4fdc9f754f5f880a	v1.1.3
-xxhash	https://github.com/cespare/xxhash	998dce232f17418a7a5721ecf87ca714025a3243	v2.3.0
-squirrel	https://github.com/Masterminds/squirrel	d8eb51bf129800f02602eaef1a44c220a69ccc36	v1.5.4
-sprig	https://github.com/Masterminds/sprig	e708470d529a10ac1a3f02ab6fdd339b65958372	v3.3.0
-objx	https://github.com/stretchr/objx	19b65a8e5329200fb714995bc6fa867c294b4f45	v0.9.0
-schema	https://github.com/gorilla/schema	cd59f2f12cbdfa9c06aa63e425d1fe4a806967ff	v1.4.1
-ulid	https://github.com/oklog/ulid	75921a7395850ea47ed4dfd832184a5a294c8fde	v2.1.2
-go-pretty	https://github.com/jedib0t/go-pretty	1e612e4158b3c1fdf980af778fa52abaa95e36a2	v6.10.0
-go-querystring	https://github.com/google/go-querystring	59c17d91d3d41ba66bc4db00b458acc8c3220835	v1.2.0
-color	https://github.com/fatih/color	ca25f6e17f118a5a259f3c2c0d395949d1103a5a	v1.19.0
-jwt	https://github.com/golang-jwt/jwt	2f702c793f349547eac16f36d8827195c4ba142e	v5.4.0
-xid	https://github.com/rs/xid	7aed5a87c88ebb644e4e6d077f58147ac42f03b9	v1.6.0
-msgpack	https://github.com/vmihailenco/msgpack	19c91dfdfa062658c39d9321be26163fc5833bd1	v5.4.1
-envconfig	https://github.com/kelseyhightower/envconfig	0b417c4ec4a8a82eecc22a1459a504aa55163d61	v1.4.0
-securecookie	https://github.com/gorilla/securecookie	eae3c1840ec4adda88a4af683ad0f60bb690e7c2	v1.1.2
-blackfriday	https://github.com/russross/blackfriday	4c9bf9512682b995722660a4196c0013228e2049	v2.1.0
-strcase	https://github.com/iancoleman/strcase	531aaa44de12ec166ceb71d9bdad7c8295e4235f	v0.3.0
-hashstructure	https://github.com/mitchellh/hashstructure	a045b665615f739329536a58c25ca6327abf1ec1	v2.0.2
-glob	https://github.com/gobwas/glob	ff0540d668f8280e0be2afab426e9c9598c80aaf	v1.1.0
-cron	https://github.com/robfig/cron	ccba498c397bb90a9c84945bbb0f7af2d72b6309	v3.0.1
-mergo	https://github.com/imdario/mergo	984f750e052e3a2ec4edcd883bf00bbf3a4e0655	v1.1.0
-gofrs-uuid	https://github.com/gofrs/uuid	a5b4e3d2a3e01ac3730b5c8484c7febd8f136422	v5.5.1
-fastjson	https://github.com/valyala/fastjson	d652a1b1909d3520389b2c287ca3cf3aa3791451	v1.6.10
-jsonparser	https://github.com/buger/jsonparser	a415de62fd19aca9154a4d46dd14f44b06ebfb41	v1.8.0
-wordwrap	https://github.com/mitchellh/go-wordwrap	ecf0936a077a4bd73a1cc2ac5c370f2b55618d62	v1.0.1
-slug	https://github.com/gosimple/slug	62efd7f93ad8d593533ada92f59d728a496c45d1	v1.15.0
-inflection	https://github.com/jinzhu/inflection	f5c5f50e6090ae76a29240b61ae2a90dd810112e	v1.0.0
-now	https://github.com/jinzhu/now	f067b166b35a996b9ff5a0f610225e1458f23adc	v1.1.5
-shellwords	https://github.com/mattn/go-shellwords	06c009d56a3a6f2f8ffc88c85776e80cf76bf006	v1.0.18
-govalidator	https://github.com/asaskevich/govalidator	375f9057f018776aa02a7b71e00add0bcab06bd5	v12.0.0
-go-flags	https://github.com/jessevdk/go-flags	c02e333e441eb1187c25e6d689d769d499ec2a0b	v1.6.1
-golang-set	https://github.com/deckarep/golang-set	bea62d4c55b12400118621e6dcc55b312e7c89b8	v3.0.0
-pongo2	https://github.com/flosch/pongo2	e78bda5102507c883832ccfba87dd8b497a42518	v8.2.0
-gobreaker	https://github.com/sony/gobreaker	0ae90251b774f890e7586c96ea82d61eb74d556d	v2.4.0
-gomarkdown	https://github.com/gomarkdown/markdown	bcd27444701f345f147db2cc5c6d3ced482939cd	HEAD
-dateparse	https://github.com/araddon/dateparse	6b43995a97dee4b2c7fc0bdff8e124da9f31a57e	HEAD
-kingpin	https://github.com/alecthomas/kingpin	64d23c54e3e2a385ce12757939bed9c632d1693c	v2.4.0
-mustache	https://github.com/cbroglie/mustache	2d12423798e96208eaf8006c73350467da166c4f	v1.4.2
-go-funk	https://github.com/thoas/go-funk	4107456c7aeb9c56439474a6917ccea36365b869	v0.9.3
+go-humanize	https://github.com/dustin/go-humanize	40736da3e8ed16369b5e6f109548f243d43a7e34	v1.1.0	nightly
+uuid	https://github.com/google/uuid	0f11ee6918f41a04c201eceeadf612a377bc7fbc	v1.6.0	manual
+mod	https://github.com/golang/mod	5097a7c7d4e56671daf2fc200ed9faac2986c2b5	v0.44.0	manual
+jsonschema	https://github.com/santhosh-tekuri/jsonschema	b0fc661f4939578bc429f408c18202573dbafcc4	v6.0.3	nightly
+semver	https://github.com/Masterminds/semver	8b89c86cb53c57cfd5d07c13de12bc4d78954e99	v3.5.0	manual
+pflag	https://github.com/spf13/pflag	f8a990678a6d44385313e9b19e40737f889f9b14	v1.1.0	nightly
+toml	https://github.com/BurntSushi/toml	52534926c55b4cd85b05aee90569dd0668b8cf30	v1.6.0	nightly
+goquery	https://github.com/PuerkitoBio/goquery	885c8001ed65f9082a58742073bd5dc083368808	v1.14.0	manual
+go-version	https://github.com/hashicorp/go-version	b80b1e68c4854757b38663ec02bada2d839b6f56	v1.9.0	manual
+cobra	https://github.com/spf13/cobra	88b30ab89da2d0d0abb153818746c5a2d30eccec	v1.10.2	nightly
+httprouter	https://github.com/julienschmidt/httprouter	4eec211fa4e8df74ed978dc5681612131854144f	v1.3.0	nightly
+mux	https://github.com/gorilla/mux	b4617d0b9670ad14039b2739167fd35a60f557c5	v1.8.1	nightly
+cast	https://github.com/spf13/cast	cf50f91a5363030896c001046adcbb3808ed36e8	v1.11.0	nightly
+go-yaml	https://github.com/goccy/go-yaml	92bc79cb5f685e999ad131473168fc45215d12d9	v1.19.2	nightly
+kong	https://github.com/alecthomas/kong	af6c65142cbcd8c86b11713721d6581bb9df4e07	v1.17.0	nightly
+mapstructure	https://github.com/go-viper/mapstructure	40853e7559e87c74d5ec73e4e91cbe39de1f0a73	v2.6.0	nightly
+goldmark	https://github.com/yuin/goldmark	09f88251796eeab14fcea0bc64b3bc3e1a3da4c3	v1.8.8	nightly
+go-cmp	https://github.com/google/go-cmp	9b12f366a942ebc7254abc7f32ca05068b455fb7	v0.7.0	nightly
+chi	https://github.com/go-chi/chi	3a33ba578e0dd93444e0ff386cc26e665d92e31e	v5.5.0	manual
+gjson	https://github.com/tidwall/gjson	c57a78f6a156fa5cb9b7bd212e15c62105e0e9e6	v1.22.2	manual
+logrus	https://github.com/sirupsen/logrus	6d6a132bc03324d4ceb78e1b927f995d014cda20	v1.10.2	nightly
+copier	https://github.com/jinzhu/copier	70b1d4e41a98ca3ef7f468ade5c515e4193405df	v0.4.0	nightly
+doublestar	https://github.com/bmatcuk/doublestar	d232f67a80875e09bac3030b5f04b58931bdb07a	v4.10.9	nightly
+gin	https://github.com/gin-gonic/gin	04a1c26cc50a5d0c8528f44340e3425257c89d76	v1.13.0	nightly
+gods	https://github.com/emirpasic/gods	14f714261f50e6d3e4af1cd29e4ae11ffdedab94	v2.0.0-alpha	manual
+ini	https://github.com/go-ini/ini	f21f193d061f733ad41f0ab33a12fd4232713be5	v1.68.0	nightly
+lo	https://github.com/samber/lo	9996d8ff5bfce14fb6e906ba3dc710b0ee58a415	9996d8ff	nightly
+mimetype	https://github.com/gabriel-vasile/mimetype	dd3170d7f3f13fbcacfd158032da9f09a0b7c200	v1.4.17	manual
+runewidth	https://github.com/mattn/go-runewidth	f51366b5a72e5e693a15f14f33c60c53222afb64	v0.0.34	manual
+sync	https://github.com/golang/sync	1f920df1e8fcf601d1aaf0f2ea500e1d2ccce105	v0.25.0	manual
+viper	https://github.com/spf13/viper	394040caccbdf5821fa6839386a35f0fb1b1ee9e	v1.21.0	nightly
+bitset	https://github.com/bits-and-blooms/bitset	68a95e3e83e3786146d85f971a136e72647803d1	v1.30.3	manual
+bluemonday	https://github.com/microcosm-cc/bluemonday	10b8ac69db438c65c6d5469bb3c345aaa81f18d9	v1.0.27	manual
+cors	https://github.com/rs/cors	a814d7990a5449fcc211a536119d271469cc4157	v1.11.1	manual
+go-cache	https://github.com/patrickmn/go-cache	a3647f8e31d79543b2d0f0ae2fe5c379d72cedc0	v2.1.0	nightly
+hcl	https://github.com/hashicorp/hcl	94e232b58b12531a80299e3aa7566f345e17c21b	v2.26.0	manual
+regexp2	https://github.com/dlclark/regexp2	e1f0470f4ef73f152475a364e35ea59ae466a7cb	v2.18.0	manual
+tablewriter	https://github.com/olekukonko/tablewriter	5f0c87a871a3084b2632f3a7775e45a75ea0422d	v1.1.5	nightly
+testify	https://github.com/stretchr/testify	959dbdacf1533e155162811ea90c90117a420463	v1.12.1	nightly
+uniseg	https://github.com/rivo/uniseg	03509a98a092b522b2ff0de13e53513d18b3b837	v0.4.7	manual
+zap	https://github.com/uber-go/zap	5b81b37b81b8e2ed447a6f57991e372ee4fa5c8f	v1.28.0	manual
+json-iterator	https://github.com/json-iterator/go	024077e996b048517130b21ea6bf12aa23055d3d	v1.1.12	manual
+btree	https://github.com/google/btree	aeba20f7a1e1315badec4eca4fdc9f754f5f880a	v1.1.3	manual
+xxhash	https://github.com/cespare/xxhash	998dce232f17418a7a5721ecf87ca714025a3243	v2.3.0	nightly
+squirrel	https://github.com/Masterminds/squirrel	d8eb51bf129800f02602eaef1a44c220a69ccc36	v1.5.4	nightly
+sprig	https://github.com/Masterminds/sprig	e708470d529a10ac1a3f02ab6fdd339b65958372	v3.3.0	nightly
+objx	https://github.com/stretchr/objx	19b65a8e5329200fb714995bc6fa867c294b4f45	v0.9.0	nightly
+schema	https://github.com/gorilla/schema	cd59f2f12cbdfa9c06aa63e425d1fe4a806967ff	v1.4.1	nightly
+ulid	https://github.com/oklog/ulid	75921a7395850ea47ed4dfd832184a5a294c8fde	v2.1.2	nightly
+go-pretty	https://github.com/jedib0t/go-pretty	1e612e4158b3c1fdf980af778fa52abaa95e36a2	v6.10.0	nightly
+go-querystring	https://github.com/google/go-querystring	59c17d91d3d41ba66bc4db00b458acc8c3220835	v1.2.0	manual
+color	https://github.com/fatih/color	ca25f6e17f118a5a259f3c2c0d395949d1103a5a	v1.19.0	manual
+jwt	https://github.com/golang-jwt/jwt	2f702c793f349547eac16f36d8827195c4ba142e	v5.4.0	nightly
+xid	https://github.com/rs/xid	7aed5a87c88ebb644e4e6d077f58147ac42f03b9	v1.6.0	manual
+msgpack	https://github.com/vmihailenco/msgpack	19c91dfdfa062658c39d9321be26163fc5833bd1	v5.4.1	nightly
+envconfig	https://github.com/kelseyhightower/envconfig	0b417c4ec4a8a82eecc22a1459a504aa55163d61	v1.4.0	manual
+securecookie	https://github.com/gorilla/securecookie	eae3c1840ec4adda88a4af683ad0f60bb690e7c2	v1.1.2	manual
+blackfriday	https://github.com/russross/blackfriday	4c9bf9512682b995722660a4196c0013228e2049	v2.1.0	manual
+strcase	https://github.com/iancoleman/strcase	531aaa44de12ec166ceb71d9bdad7c8295e4235f	v0.3.0	manual
+hashstructure	https://github.com/mitchellh/hashstructure	a045b665615f739329536a58c25ca6327abf1ec1	v2.0.2	nightly
+glob	https://github.com/gobwas/glob	ff0540d668f8280e0be2afab426e9c9598c80aaf	v1.1.0	manual
+cron	https://github.com/robfig/cron	ccba498c397bb90a9c84945bbb0f7af2d72b6309	v3.0.1	manual
+mergo	https://github.com/imdario/mergo	984f750e052e3a2ec4edcd883bf00bbf3a4e0655	v1.1.0	nightly
+gofrs-uuid	https://github.com/gofrs/uuid	a5b4e3d2a3e01ac3730b5c8484c7febd8f136422	v5.5.1	nightly
+fastjson	https://github.com/valyala/fastjson	d652a1b1909d3520389b2c287ca3cf3aa3791451	v1.6.10	manual
+jsonparser	https://github.com/buger/jsonparser	a415de62fd19aca9154a4d46dd14f44b06ebfb41	v1.8.0	manual
+wordwrap	https://github.com/mitchellh/go-wordwrap	ecf0936a077a4bd73a1cc2ac5c370f2b55618d62	v1.0.1	manual
+slug	https://github.com/gosimple/slug	62efd7f93ad8d593533ada92f59d728a496c45d1	v1.15.0	manual
+inflection	https://github.com/jinzhu/inflection	f5c5f50e6090ae76a29240b61ae2a90dd810112e	v1.0.0	manual
+now	https://github.com/jinzhu/now	f067b166b35a996b9ff5a0f610225e1458f23adc	v1.1.5	manual
+shellwords	https://github.com/mattn/go-shellwords	06c009d56a3a6f2f8ffc88c85776e80cf76bf006	v1.0.18	manual
+govalidator	https://github.com/asaskevich/govalidator	375f9057f018776aa02a7b71e00add0bcab06bd5	v12.0.0	manual
+go-flags	https://github.com/jessevdk/go-flags	c02e333e441eb1187c25e6d689d769d499ec2a0b	v1.6.1	nightly
+golang-set	https://github.com/deckarep/golang-set	bea62d4c55b12400118621e6dcc55b312e7c89b8	v3.0.0	manual
+pongo2	https://github.com/flosch/pongo2	e78bda5102507c883832ccfba87dd8b497a42518	v8.2.0	nightly
+gobreaker	https://github.com/sony/gobreaker	0ae90251b774f890e7586c96ea82d61eb74d556d	v2.4.0	manual
+gomarkdown	https://github.com/gomarkdown/markdown	bcd27444701f345f147db2cc5c6d3ced482939cd	HEAD	manual
+dateparse	https://github.com/araddon/dateparse	6b43995a97dee4b2c7fc0bdff8e124da9f31a57e	HEAD	nightly
+kingpin	https://github.com/alecthomas/kingpin	64d23c54e3e2a385ce12757939bed9c632d1693c	v2.4.0	nightly
+mustache	https://github.com/cbroglie/mustache	2d12423798e96208eaf8006c73350467da166c4f	v1.4.2	manual
+go-funk	https://github.com/thoas/go-funk	4107456c7aeb9c56439474a6917ccea36365b869	v0.9.3	nightly
