@@ -83,7 +83,8 @@ func reportCommand(args []string, stdout io.Writer) error {
 }
 
 // update merges a run into the previous list. Rows of targets that the run
-// did not cover stay as they are.
+// did not cover stay as they are when the run was of picked targets. After a
+// complete run they are dropped: those targets left the nightly set.
 func update(previous []known, res Results) ([]known, change) {
 	old := map[key]known{}
 	for _, k := range previous {
@@ -112,7 +113,9 @@ func update(previous []known, res Results) ([]known, change) {
 	for _, k := range previous {
 		switch {
 		case !covered[k.Target]:
-			list = append(list, k)
+			if !res.Complete {
+				list = append(list, k)
+			}
 		case !seen[k.key()]:
 			ch.fixed = append(ch.fixed, k)
 		}

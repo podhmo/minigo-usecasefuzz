@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -191,15 +192,38 @@ func TestReport(t *testing.T) {
 	}
 }
 
+// A target that leaves the nightly set takes its rows with it, but a run of
+// picked targets does not touch the others.
+func TestUpdateTargetsLeftOut(t *testing.T) {
+	gone := known{Difference{Target: "gone", Package: "p", Test: "TestA", Verdict: "fail"}, "c1"}
+	res := Results{Minigo: "c2", Targets: []TargetResult{{Name: "lib"}}}
+	if list, _ := update([]known{gone}, res); !reflect.DeepEqual(list, []known{gone}) {
+		t.Errorf("picked targets: list = %+v", list)
+	}
+	res.Complete = true
+	if list, ch := update([]known{gone}, res); len(list) != 0 || len(ch.fixed) != 0 {
+		t.Errorf("complete run: list = %+v, fixed = %+v", list, ch.fixed)
+	}
+}
+
 func TestTargetFiles(t *testing.T) {
-	all, err := readTargets("targets.tsv", "skip.tsv", nil)
-	if err != nil {
-		t.Fatal(err)
+	read := func(all bool, only ...string) []target {
+		t.Helper()
+		targets, err := readTargets("targets.tsv", "skip.tsv", only, all)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return targets
 	}
-	if len(all) == 0 {
-		t.Fatal("no targets")
+	nightly, all := read(false), read(true)
+	if len(nightly) == 0 || len(nightly) >= len(all) {
+		t.Fatalf("%d nightly targets of %d", len(nightly), len(all))
 	}
-	if _, err := readTargets("targets.tsv", "skip.tsv", []string{"no-such"}); err == nil {
+	i := slices.IndexFunc(all, func(t target) bool { return !t.nightly })
+	if got := read(false, all[i].name); len(got) != 1 || got[0].name != all[i].name {
+		t.Errorf("a manual target picked by name: %v", got)
+	}
+	if _, err := readTargets("targets.tsv", "skip.tsv", []string{"no-such"}, false); err == nil {
 		t.Error("unknown target accepted")
 	}
 	if err := runCommand(t.Context(), []string{"-minigo", "x", "-jobs", "0"}, io.Discard); err == nil {
