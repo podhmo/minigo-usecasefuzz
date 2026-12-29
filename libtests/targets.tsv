@@ -69,3 +69,13 @@ slug	https://github.com/gosimple/slug	62efd7f93ad8d593533ada92f59d728a496c45d1	v
 inflection	https://github.com/jinzhu/inflection	f5c5f50e6090ae76a29240b61ae2a90dd810112e	v1.0.0
 now	https://github.com/jinzhu/now	f067b166b35a996b9ff5a0f610225e1458f23adc	v1.1.5
 shellwords	https://github.com/mattn/go-shellwords	06c009d56a3a6f2f8ffc88c85776e80cf76bf006	v1.0.18
+govalidator	https://github.com/asaskevich/govalidator	375f9057f018776aa02a7b71e00add0bcab06bd5	v12.0.0
+go-flags	https://github.com/jessevdk/go-flags	c02e333e441eb1187c25e6d689d769d499ec2a0b	v1.6.1
+golang-set	https://github.com/deckarep/golang-set	bea62d4c55b12400118621e6dcc55b312e7c89b8	v3.0.0
+pongo2	https://github.com/flosch/pongo2	e78bda5102507c883832ccfba87dd8b497a42518	v8.2.0
+gobreaker	https://github.com/sony/gobreaker	0ae90251b774f890e7586c96ea82d61eb74d556d	v2.4.0
+gomarkdown	https://github.com/gomarkdown/markdown	bcd27444701f345f147db2cc5c6d3ced482939cd	HEAD
+dateparse	https://github.com/araddon/dateparse	6b43995a97dee4b2c7fc0bdff8e124da9f31a57e	HEAD
+kingpin	https://github.com/alecthomas/kingpin	64d23c54e3e2a385ce12757939bed9c632d1693c	v2.4.0
+mustache	https://github.com/cbroglie/mustache	2d12423798e96208eaf8006c73350467da166c4f	v1.4.2
+go-funk	https://github.com/thoas/go-funk	4107456c7aeb9c56439474a6917ccea36365b869	v0.9.3
