@@ -49,3 +49,13 @@ schema	https://github.com/gorilla/schema	cd59f2f12cbdfa9c06aa63e425d1fe4a806967f
 ulid	https://github.com/oklog/ulid	75921a7395850ea47ed4dfd832184a5a294c8fde	v2.1.2
 go-pretty	https://github.com/jedib0t/go-pretty	1e612e4158b3c1fdf980af778fa52abaa95e36a2	v6.10.0
 go-querystring	https://github.com/google/go-querystring	59c17d91d3d41ba66bc4db00b458acc8c3220835	v1.2.0
+color	https://github.com/fatih/color	ca25f6e17f118a5a259f3c2c0d395949d1103a5a	v1.19.0
+jwt	https://github.com/golang-jwt/jwt	2f702c793f349547eac16f36d8827195c4ba142e	v5.4.0
+xid	https://github.com/rs/xid	7aed5a87c88ebb644e4e6d077f58147ac42f03b9	v1.6.0
+msgpack	https://github.com/vmihailenco/msgpack	19c91dfdfa062658c39d9321be26163fc5833bd1	v5.4.1
+envconfig	https://github.com/kelseyhightower/envconfig	0b417c4ec4a8a82eecc22a1459a504aa55163d61	v1.4.0
+securecookie	https://github.com/gorilla/securecookie	eae3c1840ec4adda88a4af683ad0f60bb690e7c2	v1.1.2
+blackfriday	https://github.com/russross/blackfriday	4c9bf9512682b995722660a4196c0013228e2049	v2.1.0
+strcase	https://github.com/iancoleman/strcase	531aaa44de12ec166ceb71d9bdad7c8295e4235f	v0.3.0
+hashstructure	https://github.com/mitchellh/hashstructure	a045b665615f739329536a58c25ca6327abf1ec1	v2.0.2
+glob	https://github.com/gobwas/glob	ff0540d668f8280e0be2afab426e9c9598c80aaf	v1.1.0

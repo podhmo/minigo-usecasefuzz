@@ -132,3 +132,22 @@ go-pretty	TestProgress_RenderSomeTrackers_WithTerminalWidth	same as TestProgress
 go-pretty	TestProgress_RenderWithSortByIndex	wants all trackers added before the first frame, 0.5 ms after the start; go test can fail too
 go-pretty	TestProgress_RenderWithSortByIndex_MixedIndexedAndUnindexed	same as TestProgress_RenderWithSortByIndex
 go-pretty	TestProgress_RenderWithSortByIndex_OutOfOrderCompletion	same as TestProgress_RenderWithSortByIndex
+blackfriday	TestReference	converts every substring of its inputs without -short; 10 seconds to minutes interpreted
+blackfriday	TestReference_EXTENSION_NO_EMPTY_LINE_BEFORE_BLOCK	same as TestReference
+blackfriday	TestInlineLink	same as TestReference
+blackfriday	TestAutoLink	same as TestReference
+blackfriday	TestFootnotes	same as TestReference
+blackfriday	TestFootnotesWithParameters	same as TestReference
+blackfriday	TestFencedCodeBlock	same as TestReference
+blackfriday	TestDefinitionList	same as TestReference
+blackfriday	TestFencedCodeInsideBlockquotes	same as TestReference
+blackfriday	TestUnorderedListWith_EXTENSION_NO_EMPTY_LINE_BEFORE_BLOCK	same as TestReference
+blackfriday	TestOrderedList_EXTENSION_NO_EMPTY_LINE_BEFORE_BLOCK	same as TestReference
+blackfriday	TestReferenceLink	same as TestReference
+blackfriday	TestUnorderedList	same as TestReference
+blackfriday	TestOrderedList	same as TestReference
+blackfriday	TestFencedCodeBlock_EXTENSION_NO_EMPTY_LINE_BEFORE_BLOCK	same as TestReference
+blackfriday	TestConsecutiveLists	same as TestReference
+blackfriday	TestPreformattedHtml	same as TestReference
+blackfriday	TestReferenceOverride	same as TestReference
+glob	TestPatternMatch	wants each match within 5 ms; varies with load

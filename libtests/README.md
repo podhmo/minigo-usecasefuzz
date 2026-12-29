@@ -13,7 +13,7 @@ and keeps the list on its
 
 ```sh
 (cd ../../minigo && go build -o /tmp/minigo ./cmd/minigo)
-go run ./ run -minigo /tmp/minigo > out/results.json          # all targets, about seven minutes
+go run ./ run -minigo /tmp/minigo > out/results.json          # all targets, about eight minutes
 go run ./ run -minigo /tmp/minigo pflag toml > out/results.json
 go run ./ report -results out/results.json -dir out/report
 ```
