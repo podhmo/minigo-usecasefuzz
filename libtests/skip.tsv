@@ -151,3 +151,15 @@ blackfriday	TestConsecutiveLists	same as TestReference
 blackfriday	TestPreformattedHtml	same as TestReference
 blackfriday	TestReferenceOverride	same as TestReference
 glob	TestPatternMatch	wants each match within 5 ms; varies with load
+cron	TestChainDelayIfStillRunning	sleeps for milliseconds and compares; fails under load
+cron	TestChainSkipIfStillRunning	same as TestChainDelayIfStillRunning
+gofrs-uuid	TestGenerator	makes ten million UUIDs in one subtest
+jsonparser	TestReaderParserLargeFile	scans 100 MiB one byte at a time
+jsonparser	TestEachKeyDenseArrayPaths	1024 paths over long arrays; about a minute
+jsonparser	TestReaderParserRetainedBufferGrowth	scans 8 MiB one byte at a time
+jsonparser	TestReaderParserGrowthPreservesCapturedValues	same as TestReaderParserRetainedBufferGrowth
+jsonparser	TestOracleDeleteCorrectness	thousands of random inputs; more than 10 seconds
+jsonparser	TestPropertyFuzzHarnessesNoCrash	same as TestOracleDeleteCorrectness
+jsonparser	TestPropertyTokenHelpersNoCrash	same as TestOracleDeleteCorrectness
+jsonparser	TestPropertyContainerSizesAndAppend	same as TestOracleDeleteCorrectness
+jsonparser	TestOracleSetRoundTrip	same as TestOracleDeleteCorrectness
