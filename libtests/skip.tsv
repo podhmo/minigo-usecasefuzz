@@ -88,3 +88,44 @@ runewidth	TestInvalidUTF8MatchesClusterLoop	same as TestStringWidthMatchesCluste
 runewidth	TestIncompleteSequenceAtTheEnd	same as TestStringWidthMatchesClusterLoop; up to minutes interpreted
 runewidth	TestFitsMatchesStringWidth	same as TestStringWidthMatchesClusterLoop; up to minutes interpreted
 runewidth	TestTruncateMatchesClusterLoop	same as TestStringWidthMatchesClusterLoop; up to minutes interpreted
+json-iterator	Test_string_encode_with_std_without_html_escape	fails under go test: compares with the escapes of an older encoding/json
+json-iterator	Test_symmetric	fails under go test
+json-iterator	Test_invalid_number	fails under go test
+json-iterator	Test_unmarshal	fails under go test
+json-iterator	Test_marshal	fails under go test
+json-iterator	Test_flush_buffer_should_stop_grow_buffer	more than a minute interpreted
+sprig	TestBcrypt	hashes with bcrypt; more than a minute interpreted
+sprig	TestHtpasswd	same as TestBcrypt
+sprig	TestDerivePassword	hashes with scrypt; more than a minute interpreted
+sprig	TestGenPrivateKey	generates RSA keys; more than a minute interpreted
+sprig	TestGenSignedCert	generates RSA keys; about half a minute interpreted
+ulid	TestEncoding	many random inputs; more than a minute interpreted
+ulid	TestRoundTrips	same as TestEncoding
+ulid	TestLexicographicalOrder	same as TestEncoding
+ulid	TestCompare	same as TestEncoding
+ulid	TestMonotonic	same as TestEncoding
+ulid	TestParseRobustness	many random inputs; about 20 seconds interpreted
+ulid	TestULIDTime	same as TestParseRobustness
+go-pretty	TestTrim_StandaloneRunes	trims every rune; more than a minute interpreted
+go-pretty	TestTrim_Segmentation	about a minute interpreted
+go-pretty	TestProgress_RenderNeverStarted	checks what was drawn within a few ms; varies with load, under go test too
+go-pretty	TestProgress_RenderSomeTrackers_AndRemove	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_DeferStart	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_OnLeftSide	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_OnRightSide	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithAutoStop	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithCustomTrackerDeterminate	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithCustomTrackerIndeterminate	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithError	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithIndeterminateTracker	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithLineWidth1	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithLineWidth2	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithoutOverallTracker_WithETA	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithoutOverallTracker_WithSpeedOnLeft	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithOverallTracker	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithOverallTracker_WithoutETAOverall	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithOverallTracker_WithSpeedAndSpeedOverall	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithOverallTracker_WithSpeedOverall_WithoutFormatter	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithPinnedMessages_MultiLines	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithPinnedMessages_OneLine	same as TestProgress_RenderNeverStarted
+go-pretty	TestProgress_RenderSomeTrackers_WithTerminalWidth	same as TestProgress_RenderNeverStarted
