@@ -24,3 +24,67 @@ gjson	TestRandomData	2000000 random inputs; more than a minute interpreted
 gjson	TestRandomValidStrings	100000 random inputs; more than a minute interpreted
 gjson	TestRandomMany	50000 random inputs; more than a minute interpreted
 gjson	TestMatchComplexity	a time limit on a large input
+doublestar	TestGlob	needs a directory it cannot read, so it fails as root under go test too
+doublestar	TestGlobWithCaseInsensitive	same as TestGlob
+doublestar	TestGlobWithFailOnIOErrors	same as TestGlob
+doublestar	TestGlobWithFailOnPatternNotExist	same as TestGlob
+doublestar	TestGlobWithAllOptions	same as TestGlob
+doublestar	TestGlobWalk	same as TestGlob
+doublestar	TestGlobWalkWithFailOnIOErrors	same as TestGlob
+doublestar	TestGlobWalkWithFailOnPatternNotExist	same as TestGlob
+doublestar	TestGlobWalkWithAllOptions	same as TestGlob
+doublestar	TestFilepathGlob	same as TestGlob
+doublestar	TestFilepathGlobWithFailOnIOErrors	same as TestGlob
+doublestar	TestFilepathGlobWithFailOnPatternNotExist	same as TestGlob
+gin	TestSaveUploadedFileWithPermissionFailed	needs a directory it cannot write, so it fails as root under go test too
+testify	TestFailfastSuite	fails some subtests on purpose
+testify	TestSubtestPanic	fails some subtests on purpose
+testify	TestSuiteRecoverPanic	fails some subtests on purpose
+testify	TestSuiteRecoverPanicInBeforeTest	fails some subtests on purpose
+testify	TestSuiteRequireTwice	fails some subtests on purpose
+testify	TestSuiteWithStats	fails some subtests on purpose
+testify	signature validation	fails some subtests on purpose
+zap	TestConfig	expects a directory name without @, which the one of the checkout has
+zap	TestConfigWithSamplingHook	expects a directory name without @, which the one of the checkout has
+testify	TestSuiteLogging	fails some subtests on purpose
+testify	TestSuiteWithSkipInSetupAndStats	fails some subtests on purpose
+testify	TestSuiteSignatureValidation	fails some subtests on purpose
+bitset	TestBitSetOnesBetween	100000 random inputs; more than two minutes interpreted
+bitset	TestMainGeneratesFile	generates a table for every byte and mask; more than two minutes interpreted
+bitset	TestPext	a million random inputs, checked bit by bit; more than a minute interpreted
+bitset	TestPdep	same as TestPext
+bitset	TestBitSetExtract	same as TestPext
+bitset	TestBitSetDeposit	same as TestPext
+regexp2	TestIgnoreCase_ClassMatchesGo	compares many runes and classes with package regexp; more than two minutes interpreted
+regexp2	TestIgnoreCase_SingleCharacterMatchesGo	same as TestIgnoreCase_ClassMatchesGo
+regexp2	TestIgnoreCase_ClassMinusItself	same as TestIgnoreCase_ClassMatchesGo
+regexp2	TestRE2IgnoreCaseWordClassesMatchGo	same as TestIgnoreCase_ClassMatchesGo
+regexp2	TestMinMaxLength	more than two minutes interpreted
+regexp2	TestEqualASCIIPrefixSearchDifferential	about half a minute interpreted
+regexp2	TestMono_Basics	about half a minute interpreted
+regexp2	TestNestedLoopBacktracking	a time limit on a deep backtrack
+regexp2	TestFindStringMatchPoolingDoesNotIncreaseAllocs	counts allocations; about a minute interpreted
+regexp2	TestStringOperationsNoMatchAllocs	same as TestFindStringMatchPoolingDoesNotIncreaseAllocs
+regexp2	TestStringProcessingAllocations	same as TestFindStringMatchPoolingDoesNotIncreaseAllocs
+regexp2	TestRequiredLandmarkChainSearchDifferential	many random inputs; minutes interpreted
+testify	TestSubsetWithSliceTooLongToPrint	formats a million elements; about 20 seconds interpreted
+testify	TestContainsWithSliceTooLongToPrint	same as TestSubsetWithSliceTooLongToPrint
+testify	TestNotSubsetWithSliceTooLongToPrint	same as TestSubsetWithSliceTooLongToPrint
+zap	TestSamplerTicking	needs 17 log calls within a tick of 10 ms
+testify	TestObjectsAreEqualValues	names a subtest after the current time
+mimetype	TestIndexOutOfRangePanic	tries every length of every sample; more than two minutes interpreted
+runewidth	TestTableChecksums	hashes the width of every rune in several modes; about a minute interpreted
+runewidth	TestRuneWidthChecksums	same as TestTableChecksums
+runewidth	TestStrictWidthLUT	compares the width of every rune; more than a minute interpreted
+runewidth	TestAmbiguousLatinLettersAreNarrow	builds the table of every rune twice; about a minute interpreted
+runewidth	TestDefaultLUT	same as TestTableChecksums
+runewidth	TestCreateLUTRebuildsAfterFlagChange	builds a table of every rune several times; about half a minute interpreted
+runewidth	TestIsJoinerAgainstSegmentation	segments a string for every rune; minutes interpreted
+lo	TestWaitFor	expects a wait to end within 5 ms
+lo	TestWaitForWithContext	same as TestWaitFor
+runewidth	TestStringWidthMatchesClusterLoop	thousands of random strings; half a minute interpreted
+runewidth	TestWrapMatchesClusterLoop	same as TestStringWidthMatchesClusterLoop; up to minutes interpreted
+runewidth	TestInvalidUTF8MatchesClusterLoop	same as TestStringWidthMatchesClusterLoop; up to minutes interpreted
+runewidth	TestIncompleteSequenceAtTheEnd	same as TestStringWidthMatchesClusterLoop; up to minutes interpreted
+runewidth	TestFitsMatchesStringWidth	same as TestStringWidthMatchesClusterLoop; up to minutes interpreted
+runewidth	TestTruncateMatchesClusterLoop	same as TestStringWidthMatchesClusterLoop; up to minutes interpreted

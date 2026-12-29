@@ -27,6 +27,10 @@ no newline--- PASS: TestOK (0.00s)
     --- TRAP: TestSub/b (0.00s)
         runtime trap: runtime trap: no member at 0xc000012345
         Traceback (most recent call first):
+=== RUN   TestNamed
+--- FAIL: TestNamed (0.00s)
+    --- FAIL: TestNamed/f(0xc000012345) (0.00s)
+    --- PASS: TestNamed/f(0xc000012360) (0.00s)
 minigo test: a_test.go:9: example: ExampleX is not supported
 minigo test: test timed out after 1m0s
 FAIL
@@ -38,6 +42,7 @@ FAIL
 			"TestSub":   {verdict: "fail"},
 			"TestSub/a": {verdict: "pass"},
 			"TestSub/b": {verdict: "trap", cause: "runtime trap: no member at 0x…"},
+			"TestNamed": {verdict: "fail"}, "TestNamed/f(0x…)": {verdict: "fail"},
 		},
 		note: "test timed out after 1m0s",
 	}
@@ -58,6 +63,14 @@ func TestParseGoTestFailure(t *testing.T) {
 		if _, err := parseGoTest(strings.NewReader(in)); err == nil {
 			t.Errorf("%s: no error", in)
 		}
+	}
+}
+
+func TestParseGoTestNames(t *testing.T) {
+	got, err := parseGoTest(strings.NewReader(`{"Action":"pass","Package":"p","Test":"TestX/f(0xc000012345)"}`))
+	want := map[string]oracle{"p": {"TestX/f(0x…)": "pass"}}
+	if err != nil || !reflect.DeepEqual(got, want) {
+		t.Errorf("parseGoTest = %v, %v, want %v", got, err, want)
 	}
 }
 

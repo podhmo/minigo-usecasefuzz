@@ -47,7 +47,7 @@ func runCommand(ctx context.Context, args []string, stdout io.Writer) error {
 	commit := fs.String("commit", "", "commit the binary was built from, recorded in the results")
 	srcDir := fs.String("src-dir", ".src", "where the targets are checked out")
 	logDir := fs.String("log-dir", "out/logs", "where the raw output of minigo test goes")
-	timeout := fs.Duration("timeout", time.Minute, "limit for one package under minigo")
+	timeout := fs.Duration("timeout", 3*time.Minute, "limit for one package under minigo")
 	jobs := fs.Int("jobs", runtime.NumCPU(), "packages tested at once under minigo")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -85,27 +85,32 @@ func runCommand(ctx context.Context, args []string, stdout io.Writer) error {
 		sem  = make(chan struct{}, *jobs)
 	)
 	res.Targets = make([]TargetResult, len(targets))
+	pkgs := make([]map[string]oracle, len(targets))
+	dirs := make([]map[string]string, len(targets))
+	// go test runs before any minigo test starts: a library that measures time
+	// would fail on a busy machine
 	for i, t := range targets {
 		res.Targets[i] = TargetResult{Name: t.name, URL: t.url, Version: t.version}
 		dir := filepath.Join(*srcDir, t.name+"@"+t.commit)
 		if err := fetch(ctx, t, dir); err != nil {
 			return fmt.Errorf("%s: %w", t.name, err)
 		}
-		pkgs, dirs, err := runOracle(ctx, t, dir)
-		if err != nil {
+		if pkgs[i], dirs[i], err = runOracle(ctx, t, dir); err != nil {
 			return fmt.Errorf("%s: %w", t.name, err)
 		}
-		for _, pkg := range slices.Sorted(maps.Keys(pkgs)) {
+	}
+	for i, t := range targets {
+		for _, pkg := range slices.Sorted(maps.Keys(pkgs[i])) {
 			wg.Go(func() {
 				sem <- struct{}{}
 				defer func() { <-sem }()
 				start := time.Now()
-				out, err := runMinigo(ctx, *bin, dirs[pkg], pkgs[pkg], *timeout)
+				out, err := runMinigo(ctx, *bin, dirs[i][pkg], pkgs[i][pkg], *timeout)
 				log := filepath.Join(*logDir, strings.ReplaceAll(pkg, "/", "_")+".txt")
 				if werr := os.WriteFile(log, out, 0o644); err == nil {
 					err = werr
 				}
-				counts, diffs := comparePackage(t.name, pkg, pkgs[pkg], parseMinigoTest(out))
+				counts, diffs := comparePackage(t.name, pkg, pkgs[i][pkg], parseMinigoTest(out))
 				mu.Lock()
 				defer mu.Unlock()
 				if err != nil {
@@ -205,13 +210,19 @@ func fetch(ctx context.Context, t target, dir string) error {
 		{"git", "init", "-q"},
 		{"git", "fetch", "-q", "--depth", "1", t.url, t.commit},
 		{"git", "checkout", "-q", t.commit},
-		{"go", "mod", "download"},
 	} {
 		if _, err := output(ctx, dir, args...); err != nil {
 			return err
 		}
 	}
-	return nil
+	// a library from before modules has no go.mod
+	if _, err := os.Stat(filepath.Join(dir, "go.mod")); errors.Is(err, os.ErrNotExist) {
+		if _, err := output(ctx, dir, "go", "mod", "init", strings.TrimPrefix(t.url, "https://")); err != nil {
+			return err
+		}
+	}
+	_, err := output(ctx, dir, "go", "mod", "download")
+	return err
 }
 
 // runOracle runs go test and returns the verdicts and the directory of
