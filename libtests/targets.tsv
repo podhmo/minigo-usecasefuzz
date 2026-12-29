@@ -96,3 +96,16 @@ copystructure	https://github.com/mitchellh/copystructure	d4ce1f938f7a7ea2a40bff4
 jsonschema-go	https://github.com/google/jsonschema-go	564ff4c3e4d1a1fa8189dca4bfef61db43f918e2	v0.4.4	nightly
 gopher-lua	https://github.com/yuin/gopher-lua	b87eac29661715e48e1a2868d76b853e0e757c4c	v1.1.2	nightly
 goja	https://github.com/dop251/goja	91b1f9633366d6595b56d56ff7207b3b5dc6dd46	2026-12-28	nightly
+go-ordered-map	https://github.com/wk8/go-ordered-map	85ca4a2b29d3241fa4513f82be3d38fe2392a791	v2.1.8	nightly
+jsonschema-invopop	https://github.com/invopop/jsonschema	2c57d6074bf9004aaaf1fc9c07ff0ea730b23de7	v0.14.0	nightly
+gval	https://github.com/PaesslerAG/gval	8faea0debb7972676e853d4effe31f85587d3157	v1.2.4	nightly
+properties	https://github.com/magiconair/properties	44e42a907a5207be1a9681498801a9365d3fe6f3	v1.19.0	nightly
+defaults	https://github.com/creasty/defaults	7237a55d611d39ca1e4eab9be3a9e8bac0d9de97	v1.11.1	nightly
+env	https://github.com/caarlos0/env	91fe9347cf2f6aa8880f850028e6630efafe60f8	v11.4.2	nightly
+ff	https://github.com/peterbourgon/ff	e267c41b1d149b5151fb637d65f53b6e833448fd	v3.4.0	nightly
+parse	https://github.com/tdewolff/parse	a93a75dbc300f6259cae2badc981e57ce596fee9	v2.25.0	manual
+go-memdb	https://github.com/hashicorp/go-memdb	0f077dd1e96afe2b98dcc5741222d2cf700d8686	v1.3.5	manual
+apd	https://github.com/cockroachdb/apd	6d9c587326e78bcfbea630bf52893ff45f6f9ed5	v3.2.3	manual
+chroma	https://github.com/alecthomas/chroma	1b1f6fc62189a73350b1040bb76fa979b90b6908	v3.1.1	manual
+cel-go	https://github.com/google/cel-go	a492a702877fee0079ad2863d58b53e5ac79d1da	v0.30.0	manual
+expr	https://github.com/expr-lang/expr	473635e3c1c4fe64e5eef113a461b50c0ab47748	v1.18.2	manual

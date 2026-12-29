@@ -99,5 +99,10 @@ Later the same day 13 more joined the nightly set and 4 the manual one, out of
 30 that were tried; 12 of the others added too little, and json-patch is left
 out because its module does not build without `go mod tidy`.
 
+Then 7 more joined the nightly set and 6 the manual one, out of another 30; 16
+of the others added too little. roaring is left out although it showed two
+causes of its own: several hundred of its tests do not start within the limit
+for one package, so the results would change from run to run.
+
 To follow up a difference, reduce it to a small program and pin it in
 `testdata/difffuzz` of podhmo/minigo.

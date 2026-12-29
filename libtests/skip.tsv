@@ -217,3 +217,18 @@ hjson-go	TestCircularReference	wants to end within 3 seconds; about 3 interprete
 goja	TestSparseArraySwitch	about half a minute interpreted; keeps the package under the limit
 gojq	TestYAMLInputIter	about half a minute interpreted
 rrule-go	TestWeeklyMaxYear	about half a minute interpreted
+properties	TestExpansionTooLarge	wants the end within a time limit; about 20 seconds interpreted
+properties	TestExpansionTooLargeOnGet	same as TestExpansionTooLarge; about 12 seconds interpreted
+properties	TestExpansionWithinLimit	about 4 seconds interpreted, most of what is left
+parse	TestVariableLookup	a limit on a large input; minutes interpreted
+parse	TestParseFloatRandom	200000 random inputs; minutes interpreted
+parse	TestAppendFloatRandom	a million random inputs; minutes interpreted
+apd	TestGDA	runs thousands of cases in one test; minutes interpreted
+chroma	TestCompileAllRegexes	compiles every regular expression; more than two minutes interpreted
+chroma	TestLexers	about a minute and a half interpreted; keeps the package under the limit
+chroma	TestRecordMissingFixture	its test name holds a temporary directory, which changes with every run
+chroma	TestRecordMissingAnalysisFixture	same as TestRecordMissingFixture
+cel-go	TestExprTypeToTypeInvalid	its test names hold protobuf messages, whose spacing changes with every build
+cel-go	TestConcurrentEval	wants 5 seconds for each case; about 18 interpreted
+cel-go	TestExpressionSizeLimitEarlyEnforcement	about 40 seconds interpreted; keeps the package under the limit
+expr	TestGenerated	runs every generated expression in one test; minutes interpreted
