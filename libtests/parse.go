@@ -38,7 +38,7 @@ func parseGoTest(r io.Reader) (map[string]oracle, error) {
 			if pkgs[ev.Package] == nil {
 				pkgs[ev.Package] = oracle{}
 			}
-			pkgs[ev.Package][ev.Test] = ev.Action
+			pkgs[ev.Package][testName(ev.Test)] = ev.Action
 		}
 	}
 }
@@ -75,12 +75,16 @@ func parseMinigoTest(out []byte) packageRun {
 	for sc.Scan() {
 		line := sc.Text()
 		if m := runLine.FindStringSubmatch(line); m != nil {
-			running, detail = m[1], ""
+			running, detail = testName(m[1]), ""
 			continue
 		}
 		if m := verdictLine.FindStringSubmatch(line); m != nil {
-			running, detail = "", m[2]
-			res.tests[m[2]] = &outcome{verdict: strings.ToLower(m[1])}
+			name := testName(m[2])
+			running, detail = "", name
+			// of the subtests that share a name, one that did not pass counts
+			if o := res.tests[name]; o == nil || o.verdict == "pass" {
+				res.tests[name] = &outcome{verdict: strings.ToLower(m[1])}
+			}
 			continue
 		}
 		text := strings.TrimSpace(line)
@@ -110,6 +114,10 @@ func parseMinigoTest(out []byte) packageRun {
 	res.note = cleanCause(res.note)
 	return res
 }
+
+// testName makes the name of a subtest comparable between runs: one named
+// after a value spells the addresses in it.
+func testName(s string) string { return addresses.ReplaceAllString(s, "0x…") }
 
 const maxCause = 200
 

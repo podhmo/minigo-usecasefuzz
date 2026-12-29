@@ -13,7 +13,7 @@ and keeps the list on its
 
 ```sh
 (cd ../../minigo && go build -o /tmp/minigo ./cmd/minigo)
-go run ./ run -minigo /tmp/minigo > out/results.json          # all targets, about a minute
+go run ./ run -minigo /tmp/minigo > out/results.json          # all targets, about five minutes
 go run ./ run -minigo /tmp/minigo pflag toml > out/results.json
 go run ./ report -results out/results.json -dir out/report
 ```
@@ -38,7 +38,8 @@ of targets that the run left out is kept.
 
 The counts are of top-level tests. The list names the innermost subtest that
 differs. When only the message of a difference changes, it is not reported as
-a change, because messages can hold random values.
+a change, because messages can hold random values. Addresses in the names of
+subtests are masked for the same reason.
 
 ## Files
 
@@ -46,7 +47,8 @@ a change, because messages can hold random values.
   with few dependencies. The tests of a new target count as new differences
   once.
 - `skip.tsv` — target, test, reason. Tests that need the network, are flaky
-  under `go test` too, or take minutes when interpreted.
+  under `go test` too, depend on the speed of the machine, or take half a
+  minute or more when interpreted.
 
 To follow up a difference, reduce it to a small program and pin it in
 `testdata/difffuzz` of podhmo/minigo.
