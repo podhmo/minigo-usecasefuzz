@@ -201,3 +201,19 @@ gomarkdown	TestTablePaddingLimit	large inputs; about 20 seconds interpreted
 pongo2	TestManyNamedArguments	wants 1 second; about 17 seconds interpreted
 pongo2	TestFilterRemovetagsLinearTime	wants 50 ms; a few hundred interpreted
 pongo2	TestFilterStriptagsUnclosedComments	wants 250 ms; about 280 interpreted
+cbor	TestMarshalLargeByteString	encodes millions of elements; minutes interpreted
+cbor	TestMarshalLargeTextString	encodes millions of elements; minutes interpreted
+cbor	TestMarshalLargeArray	encodes millions of elements; minutes interpreted
+cbor	TestMarshalLargeMap	encodes millions of elements; minutes interpreted
+cbor	TestMarshalLargeMapCanonical	encodes millions of elements; minutes interpreted
+etree	TestFuzzInjection	100000 random inputs; minutes interpreted
+gqlparser	TestWalkIsNotCubicInFragments	a limit on a large input; minutes interpreted
+gqlparser	TestOverlappingFieldsCanBeMergedLimits	same as TestWalkIsNotCubicInFragments
+gqlparser	TestFieldMergeProverAgreesWithPairwise	more than a minute and a half interpreted
+gotenv	TestScanner	fails under go test too: bufio.Scanner became stricter
+gopher-lua	TestLua	runs Lua's own test suite; more than two minutes interpreted
+gojq	TestCliRun	runs every case of the command in one test; more than two minutes interpreted
+hjson-go	TestCircularReference	wants to end within 3 seconds; about 3 interpreted
+goja	TestSparseArraySwitch	about half a minute interpreted; keeps the package under the limit
+gojq	TestYAMLInputIter	about half a minute interpreted
+rrule-go	TestWeeklyMaxYear	about half a minute interpreted

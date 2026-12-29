@@ -95,5 +95,9 @@ show 246 of the 277 causes, in a fifth of the time under `minigo test`. The
 targets that were registered before the rule stay as `manual`, also those
 without a cause of their own.
 
+Later the same day 13 more joined the nightly set and 4 the manual one, out of
+30 that were tried; 12 of the others added too little, and json-patch is left
+out because its module does not build without `go mod tidy`.
+
 To follow up a difference, reduce it to a small program and pin it in
 `testdata/difffuzz` of podhmo/minigo.
