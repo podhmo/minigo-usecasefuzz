@@ -18,6 +18,7 @@ type oracle map[string]string
 // It fails when go test itself fails: there is nothing to compare with then.
 func parseGoTest(r io.Reader) (map[string]oracle, error) {
 	pkgs := map[string]oracle{}
+	names := map[string]*testNames{}
 	dec := json.NewDecoder(r)
 	for {
 		var ev struct{ Action, Package, Test, ImportPath, Output string }
@@ -26,7 +27,12 @@ func parseGoTest(r io.Reader) (map[string]oracle, error) {
 		} else if err != nil {
 			return nil, fmt.Errorf("go test -json: %w", err)
 		}
+		if names[ev.Package] == nil {
+			names[ev.Package] = &testNames{}
+		}
 		switch ev.Action {
+		case "run":
+			names[ev.Package].of(ev.Test) // numbered in the order they start
 		case "build-fail":
 			return nil, fmt.Errorf("go test cannot build %s", ev.ImportPath)
 		case "fail":
@@ -38,7 +44,7 @@ func parseGoTest(r io.Reader) (map[string]oracle, error) {
 			if pkgs[ev.Package] == nil {
 				pkgs[ev.Package] = oracle{}
 			}
-			pkgs[ev.Package][testName(ev.Test)] = ev.Action
+			pkgs[ev.Package][names[ev.Package].of(ev.Test)] = ev.Action
 		}
 	}
 }
@@ -67,6 +73,7 @@ var (
 
 func parseMinigoTest(out []byte) packageRun {
 	res := packageRun{tests: map[string]*outcome{}}
+	var names testNames
 	firstLog := map[string]string{}
 	running := "" // the test whose log lines are being streamed
 	detail := ""  // the test whose --- line was the last one
@@ -75,16 +82,13 @@ func parseMinigoTest(out []byte) packageRun {
 	for sc.Scan() {
 		line := sc.Text()
 		if m := runLine.FindStringSubmatch(line); m != nil {
-			running, detail = testName(m[1]), ""
+			running, detail = names.of(m[1]), ""
 			continue
 		}
 		if m := verdictLine.FindStringSubmatch(line); m != nil {
-			name := testName(m[2])
+			name := names.of(m[2])
 			running, detail = "", name
-			// of the subtests that share a name, one that did not pass counts
-			if o := res.tests[name]; o == nil || o.verdict == "pass" {
-				res.tests[name] = &outcome{verdict: strings.ToLower(m[1])}
-			}
+			res.tests[name] = &outcome{verdict: strings.ToLower(m[1])}
 			continue
 		}
 		text := strings.TrimSpace(line)
@@ -115,9 +119,32 @@ func parseMinigoTest(out []byte) packageRun {
 	return res
 }
 
-// testName makes the name of a subtest comparable between runs: one named
-// after a value spells the addresses in it.
-func testName(s string) string { return addresses.ReplaceAllString(s, "0x…") }
+// testNames makes the names of the subtests of one package comparable between
+// runs: one named after a value spells the addresses in it. Names that differ
+// only in those get a number, in the order the tests start.
+type testNames struct {
+	names map[string]string // by the name in the output
+	count map[string]int    // by the name without addresses
+}
+
+func (t *testNames) of(s string) string {
+	short := addresses.ReplaceAllString(s, "0x…")
+	if short == s {
+		return s
+	}
+	if name, ok := t.names[s]; ok {
+		return name
+	}
+	if t.names == nil {
+		t.names, t.count = map[string]string{}, map[string]int{}
+	}
+	t.count[short]++
+	if n := t.count[short]; n > 1 {
+		short = fmt.Sprintf("%s#%d", short, n)
+	}
+	t.names[s] = short
+	return short
+}
 
 const maxCause = 200
 

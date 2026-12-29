@@ -197,6 +197,21 @@ func readTSV(path string, columns int) ([][]string, error) {
 // The directory is named after the commit, so a new pin never has to replace
 // what is there.
 func fetch(ctx context.Context, t target, dir string) error {
+	if err := checkout(ctx, t, dir); err != nil {
+		return err
+	}
+	// a library from before modules has no go.mod, and an interrupted run may
+	// have left the checkout without it
+	if _, err := os.Stat(filepath.Join(dir, "go.mod")); errors.Is(err, os.ErrNotExist) {
+		if _, err := output(ctx, dir, "go", "mod", "init", strings.TrimPrefix(t.url, "https://")); err != nil {
+			return err
+		}
+	}
+	_, err := output(ctx, dir, "go", "mod", "download")
+	return err
+}
+
+func checkout(ctx context.Context, t target, dir string) error {
 	if _, err := os.Stat(filepath.Join(dir, ".git")); err == nil {
 		if head, err := output(ctx, dir, "git", "rev-parse", "HEAD"); err == nil && strings.TrimSpace(string(head)) == t.commit {
 			return nil
@@ -215,14 +230,7 @@ func fetch(ctx context.Context, t target, dir string) error {
 			return err
 		}
 	}
-	// a library from before modules has no go.mod
-	if _, err := os.Stat(filepath.Join(dir, "go.mod")); errors.Is(err, os.ErrNotExist) {
-		if _, err := output(ctx, dir, "go", "mod", "init", strings.TrimPrefix(t.url, "https://")); err != nil {
-			return err
-		}
-	}
-	_, err := output(ctx, dir, "go", "mod", "download")
-	return err
+	return nil
 }
 
 // runOracle runs go test and returns the verdicts and the directory of

@@ -42,7 +42,7 @@ FAIL
 			"TestSub":   {verdict: "fail"},
 			"TestSub/a": {verdict: "pass"},
 			"TestSub/b": {verdict: "trap", cause: "runtime trap: no member at 0x…"},
-			"TestNamed": {verdict: "fail"}, "TestNamed/f(0x…)": {verdict: "fail"},
+			"TestNamed": {verdict: "fail"}, "TestNamed/f(0x…)": {verdict: "fail"}, "TestNamed/f(0x…)#2": {verdict: "pass"},
 		},
 		note: "test timed out after 1m0s",
 	}
@@ -67,10 +67,35 @@ func TestParseGoTestFailure(t *testing.T) {
 }
 
 func TestParseGoTestNames(t *testing.T) {
-	got, err := parseGoTest(strings.NewReader(`{"Action":"pass","Package":"p","Test":"TestX/f(0xc000012345)"}`))
-	want := map[string]oracle{"p": {"TestX/f(0x…)": "pass"}}
+	// the second to start ends first
+	got, err := parseGoTest(strings.NewReader(`{"Action":"run","Package":"p","Test":"TestX/f(0xc000012345)"}
+{"Action":"run","Package":"p","Test":"TestX/f(0xc000012360)"}
+{"Action":"skip","Package":"p","Test":"TestX/f(0xc000012360)"}
+{"Action":"pass","Package":"p","Test":"TestX/f(0xc000012345)"}`))
+	want := map[string]oracle{"p": {"TestX/f(0x…)": "pass", "TestX/f(0x…)#2": "skip"}}
 	if err != nil || !reflect.DeepEqual(got, want) {
 		t.Errorf("parseGoTest = %v, %v, want %v", got, err, want)
+	}
+}
+
+// An interrupted run can leave a checkout without the go.mod it needs.
+func TestFetchCompletesCheckout(t *testing.T) {
+	dir := t.TempDir()
+	git := func(args ...string) string {
+		out, err := output(t.Context(), dir, append([]string{"git", "-c", "user.name=t", "-c", "user.email=t@example.com"}, args...)...)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return strings.TrimSpace(string(out))
+	}
+	git("init", "-q")
+	git("commit", "-q", "--allow-empty", "-m", "x")
+	target := target{name: "x", url: "https://example.com/x", commit: git("rev-parse", "HEAD")}
+	if err := fetch(t.Context(), target, dir); err != nil {
+		t.Fatal(err)
+	}
+	if b, err := os.ReadFile(filepath.Join(dir, "go.mod")); err != nil || !strings.HasPrefix(string(b), "module example.com/x\n") {
+		t.Errorf("go.mod: %q, %v", b, err)
 	}
 }
 
